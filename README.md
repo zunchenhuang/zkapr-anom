@@ -22,6 +22,7 @@ byte-identical circuits.
 
 ```
 docker build -t zkapr .
+
 docker run --rm -it zkapr ./run_one.sh bench/sv/sv6_css2003.c
 ```
 
