@@ -1,0 +1,6 @@
+.git
+tools
+work
+prover/target
+results_bundle.tgz
+**/__pycache__

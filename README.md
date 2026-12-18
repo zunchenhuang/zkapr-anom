@@ -11,12 +11,25 @@ within a bound D. The customer verifies a 128-byte Groth16 proof.
 
 ## Requirements
 
-Linux x86_64 (Ubuntu 20.04 or later) or macOS; git, make, a C compiler, curl,
+Linux x86_64 (Ubuntu 20.04 or later; on macOS and other systems, use Docker as below), git, make, a C compiler, curl,
 Python >= 3.8 with numpy and matplotlib, Node.js >= 16 with npm, and Rust >= 1.75
 (https://rustup.rs). No root access is needed: when the system CBMC is missing or older than 5.95,
 `setup.sh` unpacks the pinned CBMC 5.95.1 package into `tools/`, and when the Circom release binary
 does not run (it needs glibc >= 2.34), `setup.sh` builds Circom 2.2.2 from source, which produces
 byte-identical circuits.
+
+## Docker (any OS; recommended on macOS)
+
+```
+docker build -t zkapr .
+docker run --rm -it zkapr ./run_one.sh bench/sv/sv6_css2003.c
+```
+
+The build installs the toolchain with `setup.sh` inside an Ubuntu 24.04 image (about 5 minutes on
+a Linux x86_64 machine). The image is linux/amd64, so Docker Desktop on Apple silicon runs it
+under emulation, which is slower but produces the same circuits. To keep the outputs on the host,
+mount a folder: `docker run --rm -it -v "$PWD/work:/zkapr/work" zkapr ./run_one.sh ...`.
+The largest benchmarks need about 8 GB of memory for Docker.
 
 ## Setup (about 10 minutes)
 
