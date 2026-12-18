@@ -26,6 +26,9 @@ docker build -t zkapr .
 docker run --rm -it zkapr ./run_one.sh bench/sv/sv6_css2003.c
 ```
 
+On Apple Silicon, it is better to add --platform linux/amd64 to docker build and docker run. 
+The image runs under emulation, about 3–5× slower.
+
 The build installs the toolchain with `setup.sh` inside an Ubuntu 24.04 image (about 5 minutes on
 a Linux x86_64 machine). The image is linux/amd64, so Docker Desktop on Apple silicon runs it
 under emulation, which is slower but produces the same circuits. To keep the outputs on the host,
